@@ -4,4 +4,4 @@
 
 # Holiday Shirt Egg
 
-`main.ts` writes one upgraded-egg breakfast line. MIT.
+`main.ts` writes one upgraded one-egg breakfast line. MIT.

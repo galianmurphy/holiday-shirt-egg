@@ -1,13 +1,13 @@
-// Entry for make.fun "One Egg, One Seriously Upgraded Breakfast".
+// make.fun entry: "One Egg, One Seriously Upgraded Breakfast".
 // One plain-text line under 180 chars, no URLs or hashtags, written to
-// /output/entry.txt. Locally: MAKEFUN_OUTPUT_DIR=out node main.ts
+// /output/entry.txt (MAKEFUN_OUTPUT_DIR overrides locally).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const line = `Fry the egg in chilli crisp until the edges lace, slide it over yesterday's rice, squeeze lime on top: one egg in a holiday shirt.`;
 
 if ([...line].length >= 180) throw new Error(`line too long: ${[...line].length}`);
-if (line.includes('\n') || line.includes('#') || line.includes('http')) {
+if (line.includes('\n') || line.includes('#') || /https?:|www\./.test(line)) {
   throw new Error('plain text only, one line');
 }
 
